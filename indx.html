@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gitube | گیتوب - نمونه صفحه ویدیو</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f0f;
+            color: #f1f1f1;
+            line-height: 1.5;
+        }
+
+        /* هدر */
+        .header {
+            background: #0f0f0f;
+            border-bottom: 1px solid #272727;
+            padding: 0.75rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+        }
+
+        .logo-git {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-ube {
+            color: white;
+        }
+
+        .badge {
+            background: #2a2a2a;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-right: 8px;
+            color: #aaa;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+            background: #121212;
+            border: 1px solid #303030;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px 18px;
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box button {
+            background: #222;
+            border: none;
+            border-right: 1px solid #303030;
+            padding: 0 20px;
+            color: #ddd;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(145deg, #3b82f6, #1e40af);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* محتوای اصلی */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            border-right: 4px solid #f97316;
+            padding-right: 12px;
+        }
+
+        /* گرید ویدیوها */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .video-card {
+            background: #0a0a0a;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .thumbnail {
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(145deg, #1f2a3a, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-radius: 14px;
+            font-size: 3rem;
+        }
+
+        .duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.8);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+        }
+
+        .video-info {
+            padding: 0.8rem;
+            display: flex;
+            gap: 12px;
+        }
+
+        .channel-icon {
+            width: 36px;
+            height: 36px;
+            background: #f97316;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .video-details h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .meta {
+            font-size: 0.7rem;
+            color: #aaa;
+            display: flex;
+            gap: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #222;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        @media (max-width: 650px) {
+            .header-inner {
+                flex-direction: column;
+            }
+            .search-box {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <span class="logo-git">Git</span><span class="logo-ube">ube</span>
+            <span class="badge">نمونه</span>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="جستجوی ویدیو...">
+            <button>🔍</button>
+        </div>
+        <div class="avatar">U</div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="section-title">🔥 محبوب‌ترین ویدیوهای امروز</div>
+    <div class="video-grid">
+        
+        <div class="video-card">
+            <div class="thumbnail">
+                🎬
+                <span class="duration">15:42</span>
+            </div>
+            <div class="video-info">
+                <div class="channel-icon">C</div>
+                <div class="video-details">
+                    <h4>آموزش جامع ری‌اکت – از صفر تا پروژه</h4>
+                    <div class="meta">CodeMaster • ۱۲۴ هزار بازدید • ۳ روز پیش</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                🐙
+                <span class="duration">8:23</span>
+            </div>
+            <div class="video-info">
+                <div class="channel-icon">G</div>
+                <div class="video-details">
+                    <h4>گیت‌هاب Pages – میزبانی رایگان سایت</h4>
+                    <div class="meta">DevLife • ۸۹ هزار بازدید • ۱ هفته پیش</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                🎨
+                <span class="duration">22:10</span>
+            </div>
+            <div class="video-info">
+                <div class="channel-icon">T</div>
+                <div class="video-details">
+                    <h4>طراحی رابط کاربری با Tailwind CSS</h4>
+                    <div class="meta">UI Academy • ۵۶ هزار بازدید • ۵ روز پیش</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                💻
+                <span class="duration">45:12</span>
+            </div>
+            <div class="video-info">
+                <div class="channel-icon">J</div>
+                <div class="video-details">
+                    <h4>جاوااسکریپت مدرن – مفاهیم پیشرفته</h4>
+                    <div class="meta">JS Master • ۲۰۰ هزار بازدید • ۲ هفته پیش</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                🐍
+                <span class="duration">12:34</span>
+            </div>
+            <div class="video-info">
+                <div class="channel-icon">P</div>
+                <div class="video-details">
+                    <h4>پایتون برای هوش مصنوعی – شروع سریع</h4>
+                    <div class="meta">AI Hub • ۷۸ هزار بازدید • ۴ روز پیش</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                ☁️
+                <span class="duration">18:47</span>
+            </div>
+            <div class="video-info">
+                <div class="channel-icon">D</div>
+                <div class="video-details">
+                    <h4>داکر و کانتینری کردن اپلیکیشن‌ها</h4>
+                    <div class="meta">CloudOps • ۴۵ هزار بازدید • ۱ روز پیش</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        🧪 Gitube – صفحه نمونه برای تمرین گیت‌هاب پیجز | میزبانی رایگان
+    </footer>
+</main>
+
+<script>
+    // یه کوچولو قشنگ‌تر: وقتی روی ویدیو کلیک کنی پیام بده
+    const cards = document.querySelectorAll('.video-card');
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const title = card.querySelector('h4')?.innerText || 'ویدیو';
+            alert(`🎬 در حال پخش: ${title}\n(این یه دمو هست، ویدیو واقعی نیست)`);
+        });
+    });
+
+    // جستجوی ساده
+    const searchBtn = document.querySelector('.search-box button');
+    const searchInput = document.querySelector('.search-box input');
+
+    function filterVideos() {
+        const query = searchInput.value.toLowerCase().trim();
+        cards.forEach(card => {
+            const title = card.querySelector('h4')?.innerText.toLowerCase() || '';
+            if (query === '' || title.includes(query)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    searchBtn.addEventListener('click', filterVideos);
+    searchInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') filterVideos();
+    });
+</script>
+
+</body>
+</html>
